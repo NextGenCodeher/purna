@@ -1,0 +1,12 @@
+// Relative path works because both are on the same Vercel project
+const API_URL = "/api/match"; 
+
+async function runMatching() {
+    const response = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ /* donor and recipient data */ })
+    });
+    const result = await response.json();
+    console.log("Matches Found:", result);
+}
